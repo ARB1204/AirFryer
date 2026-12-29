@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AirFryer" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <title>AirFryer</title>
+
+  <!-- Icône iOS App authentique SVG (data-URI) pour Home Screen & Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23007AFF%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%235856D6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22url(%23bg)%22/%3E%3Cpath%20d%3D%22M68%2048c0-8%2010-8%2010-16M90%2048c0-8%2010-8%2010-16M112%2048c0-8%2010-8%2010-16%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M55%2075h70v48a20%2020%200%200%201-20%2020H75a20%2020%200%200%201-20-20V75z%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.96%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2262%22%20width%3D%2284%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23FF9500%22/%3E%3Crect%20x%3D%2274%22%20y%3D%2296%22%20width%3D%2232%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23007AFF%22/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23007AFF%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%235856D6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22url(%23bg)%22/%3E%3Cpath%20d%3D%22M68%2048c0-8%2010-8%2010-16M90%2048c0-8%2010-8%2010-16M112%2048c0-8%2010-8%2010-16%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M55%2075h70v48a20%2020%200%200%201-20%2020H75a20%2020%200%200%201-20-20V75z%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.96%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2262%22%20width%3D%2284%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23FF9500%22/%3E%3Crect%20x%3D%2274%22%20y%3D%2296%22%20width%3D%2232%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23007AFF%22/%3E%3C/svg%3E" />
+
+  <script>
+    // Applique immédiatement le thème sauvegardé (évite tout flash au chargement)
+    (function () {
+      try {
+        const saved = localStorage.getItem('airfryer_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — LIGHT / DARK MODE (RENDU NET, ZÉRO FLOU ACCIDENTEL)
+       ===================================================================== */
+    :root {
+      --bg: #F2F2F7;
+      --surface: #FFFFFF;
+      --surface-elevated: #F5F5F7;
+      --text-primary: #1C1C1E;
+      --text-secondary: #5C5C60;
+      --text-tertiary: #8E8E93;
+      --border: rgba(60, 60, 67, 0.14);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --pill-active-bg: rgba(0, 122, 255, 0.12);
+      --ring-track: #E5E5EA;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #000000;
+        --surface: #1C1C1E;
+        --surface-elevated: #2C2C2E;
+        --text-primary: #FFFFFF;
+        --text-secondary: #AEAEB2;
+        --text-tertiary: #8E8E93;
+        --border: rgba(255, 255, 255, 0.14);
+        --glass-bg: rgba(28, 28, 30, 0.78);
+        --glass-border: rgba(255, 255, 255, 0.18);
+        --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        --pill-active-bg: rgba(10, 132, 255, 0.22);
+        --ring-track: #2C2C2E;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #000000;
+      --surface: #1C1C1E;
+      --surface-elevated: #2C2C2E;
+      --text-primary: #FFFFFF;
+      --text-secondary: #AEAEB2;
+      --text-tertiary: #8E8E93;
+      --border: rgba(255, 255, 255, 0.14);
+      --glass-bg: rgba(28, 28, 30, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --pill-active-bg: rgba(10, 132, 255, 0.22);
+      --ring-track: #2C2C2E;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #F2F2F7;
+      --surface: #FFFFFF;
+      --surface-elevated: #F5F5F7;
+      --text-primary: #1C1C1E;
+      --text-secondary: #5C5C60;
+      --text-tertiary: #8E8E93;
+      --border: rgba(60, 60, 67, 0.14);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --pill-active-bg: rgba(0, 122, 255, 0.12);
+      --ring-track: #E5E5EA;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Surfaces opaques ultra-nettes (ZÉRO blur sur le contenu) */
+    .ios-surface {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .ios-elevated {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+    .ios-input {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+    .ios-input::placeholder {
+      color: var(--text-tertiary);
+    }
+    .ios-text-primary { color: var(--text-primary); }
+    .ios-text-secondary { color: var(--text-secondary); }
+    .ios-text-tertiary { color: var(--text-tertiary); }
+
+    /* En-tête compact opaque avec safe-area Dynamic Island (ZÉRO blur) */
+    .safe-header {
+      padding-top: max(env(safe-area-inset-top), 6px);
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .main-pad-bottom {
+      padding-bottom: calc(max(env(safe-area-inset-bottom), 14px) + 92px);
+    }
+
+    /* Barres de défilement horizontales masquées */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =====================================================================
+       LIQUID GLASS — UNIQUEMENT .theme-toggle ET .tab-bar (blur 12px strict)
+       ===================================================================== */
+    .theme-toggle {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      color: var(--text-primary);
+    }
+
+    .tab-bar-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(env(safe-area-inset-bottom), 12px);
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 0 18px;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .tab-bar-wrap.hidden-by-sheet {
+      opacity: 0;
+      transform: translateY(24px);
+      pointer-events: none;
+    }
+
+    .tab-bar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 380px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px;
+      border-radius: 9999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 9999px;
+      color: var(--text-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease;
+      min-height: 46px;
+    }
+    .tab-btn.active {
+      background-color: var(--pill-active-bg);
+      color: #007AFF;
+    }
+
+    /* =====================================================================
+       VOILE & BOTTOM SHEET (strictement masqué quand fermé)
+       ===================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: rgba(0, 0, 0, 0.45);
+      display: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.is-open {
+      display: block;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      max-width: 512px;
+      margin: 0 auto;
+      max-height: 86vh;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.22);
+      padding-bottom: max(env(safe-area-inset-bottom), 14px);
+      display: none;
+      flex-direction: column;
+    }
+    .detail-sheet.is-open {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- En-tête compact single-row -->
+  <header class="sticky top-0 z-20 safe-header">
+    <div class="max-w-lg mx-auto px-4 py-1.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Icône iOS App authentique 32x32 -->
+        <div class="w-8 h-8 rounded-[9px] shrink-0 overflow-hidden shadow-sm" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" class="w-full h-full block">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#007AFF"/>
+                <stop offset="100%" stop-color="#5856D6"/>
+              </linearGradient>
+            </defs>
+            <rect width="180" height="180" rx="40" fill="url(#logoGrad)"/>
+            <path d="M68 48c0-8 10-8 10-16M90 48c0-8 10-8 10-16M112 48c0-8 10-8 10-16" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M55 75h70v48a20 20 0 0 1-20 20H75a20 20 0 0 1-20-20V75z" fill="#FFFFFF" opacity="0.96"/>
+            <rect x="48" y="62" width="84" height="18" rx="9" fill="#FF9500"/>
+            <rect x="74" y="96" width="32" height="10" rx="5" fill="#007AFF"/>
+          </svg>
+        </div>
+        <h1 class="text-[18px] font-bold tracking-tight ios-text-primary truncate leading-none">AirFryer</h1>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="quickResetBtn" type="button" class="hidden text-[11px] font-semibold text-[#007AFF] px-2.5 py-1 rounded-full ios-surface active:opacity-70 transition">
+          Tout voir
+        </button>
+        <button id="themeToggleBtn" type="button" class="theme-toggle w-8 h-8 rounded-full flex items-center justify-center active:opacity-70 transition" aria-label="Changer de thème">
+          <!-- Icône Soleil (affichée en mode sombre) -->
+          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Icône Lune (affichée en mode clair) -->
+          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-2.5 main-pad-bottom">
+
+    <!-- ONGLET 1 : REPAS -->
+    <section id="tab-repas" class="space-y-2.5">
+      <!-- Recherche instantanée -->
+      <div class="relative">
+        <svg class="w-4 h-4 ios-text-tertiary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Rechercher un plat, gâteau, usage..." class="ios-input w-full pl-10 pr-4 py-2.5 rounded-2xl text-[15px] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/50" />
+      </div>
+
+      <!-- Compteur dynamique -->
+      <div class="flex items-center justify-between px-0.5">
+        <span id="mealCountLabel" class="inline-flex items-center text-xs font-bold ios-text-primary ios-surface px-3 py-1 rounded-full">
+          55 recettes &amp; usages
+        </span>
+        <span class="text-[11px] ios-text-tertiary">Touchez une carte pour ouvrir</span>
+      </div>
+
+      <!-- Filtres horizontaux -->
+      <div id="filterBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-4 px-4">
+        <button data-filter="Tout" type="button" class="filter-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition bg-[#007AFF] text-white">Tout</button>
+        <button data-filter="Steam + Airfry" type="button" class="filter-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition ios-surface text-[#5856D6]">Steam + Airfry</button>
+        <button data-filter="Vapeur" type="button" class="filter-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition ios-surface text-[#007AFF]">Vapeur</button>
+        <button data-filter="Airfry" type="button" class="filter-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition ios-surface text-[#FF9500]">Airfry</button>
+        <button data-filter="Low-Carb / Keto" type="button" class="filter-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition ios-surface text-[#34C759]">Low-Carb / Keto</button>
+        <button data-filter="Gâteaux" type="button" class="filter-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition ios-surface text-[#FF2D55]">Gâteaux</button>
+        <button data-filter="Recettes" type="button" class="filter-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition ios-surface text-[#5856D6]">Recettes</button>
+        <button data-filter="Usages Malins" type="button" class="filter-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition ios-surface text-[#00C7BE]">Usages Malins</button>
+        <button data-filter="Réchauffage & Soin" type="button" class="filter-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition ios-surface ios-text-secondary">Réchauffage &amp; Soin</button>
+      </div>
+
+      <!-- Encart contextuel Gâteaux -->
+      <div id="bakeryBanner" class="hidden rounded-2xl bg-[#FF2D55]/10 border border-[#FF2D55]/30 p-3.5 text-xs space-y-1">
+        <div class="font-bold text-[#FF2D55] flex items-center gap-1.5"><span>🧁</span> Astuces Pâtisserie</div>
+        <p class="leading-relaxed ios-text-secondary">
+          Utilisez un moule en <strong class="ios-text-primary">silicone, Pyrex ou métal</strong> laissant circuler l’air. Baissez la température de <strong class="ios-text-primary">20°C</strong> par rapport à un four classique. Si le dessus dore trop vite, posez une feuille d’alu bien coincée à mi-cuisson.
+        </p>
+      </div>
+
+      <!-- Encart contextuel Usages Malins -->
+      <div id="smartBanner" class="hidden rounded-2xl bg-[#00C7BE]/10 border border-[#00C7BE]/30 p-3.5 text-xs space-y-1">
+        <div class="font-bold text-[#00C7BE] flex items-center gap-1.5"><span>✨</span> Usages Malins &amp; Gains de temps</div>
+        <p class="leading-relaxed ios-text-secondary">
+          Votre Philips Steam Airfryer 5000 Mega remplace aussi une <strong class="ios-text-primary">étuve à pain, un bain-marie, un déshydrateur et un stérilisateur</strong> grâce au contrôle précis de la température et de la vapeur douce.
+        </p>
+      </div>
+
+      <!-- Grille des 55 cartes -->
+      <div id="mealsGrid" class="grid grid-cols-1 gap-2.5"></div>
+    </section>
+
+    <!-- ONGLET 2 : MODES -->
+    <section id="tab-modes" class="hidden space-y-4">
+      <div class="ios-surface rounded-3xl p-4 space-y-3">
+        <div>
+          <h2 class="text-[20px] font-bold tracking-tight">Que cuisinez-vous ?</h2>
+          <p class="text-[13px] ios-text-secondary">Choisissez un besoin pour obtenir le mode idéal.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-helper="juteux" type="button" class="helper-btn text-left p-3 rounded-2xl bg-[#5856D6]/10 border border-[#5856D6]/25 text-xs font-semibold text-[#5856D6] active:opacity-75 transition min-h-[48px]">🍗 Viande / Poisson juteux</button>
+          <button data-helper="vapeur" type="button" class="helper-btn text-left p-3 rounded-2xl bg-[#007AFF]/10 border border-[#007AFF]/25 text-xs font-semibold text-[#007AFF] active:opacity-75 transition min-h-[48px]">🥦 Légumes / Riz vapeur</button>
+          <button data-helper="croustillant" type="button" class="helper-btn text-left p-3 rounded-2xl bg-[#FF9500]/10 border border-[#FF9500]/25 text-xs font-semibold text-[#FF9500] active:opacity-75 transition min-h-[48px]">🍟 Frites / Croustillant</button>
+          <button data-helper="gateau" type="button" class="helper-btn text-left p-3 rounded-2xl bg-[#FF2D55]/10 border border-[#FF2D55]/25 text-xs font-semibold text-[#FF2D55] active:opacity-75 transition min-h-[48px]">🧁 Gâteau / Dessert</button>
+          <button data-helper="malin" type="button" class="helper-btn text-left p-3 rounded-2xl bg-[#00C7BE]/10 border border-[#00C7BE]/25 text-xs font-semibold text-[#00C7BE] active:opacity-75 transition min-h-[48px]">✨ Étuve / Bain-marie</button>
+          <button data-helper="rechauffer" type="button" class="helper-btn text-left p-3 rounded-2xl ios-elevated text-xs font-semibold ios-text-primary active:opacity-75 transition min-h-[48px]">🔄 Réchauffer / Nettoyer</button>
+        </div>
+        <div id="helperResult" class="hidden rounded-2xl p-3.5 text-xs ios-elevated space-y-1"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="ios-surface rounded-3xl p-4 border-l-4 border-l-[#5856D6]">
+          <div class="flex items-center justify-between"><h3 class="font-bold text-[15px] text-[#5856D6]">Steam + Airfry (Combo)</h3><span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#5856D6]/12 text-[#5856D6]">160–200°C</span></div>
+          <p class="text-[13px] ios-text-secondary mt-1.5 leading-relaxed">La vapeur cuit le cœur en gardant tout le moelleux tandis que l’air chaud dore l’extérieur. Idéal pour poulet, saumon, pain et gratins.</p>
+        </div>
+        <div class="ios-surface rounded-3xl p-4 border-l-4 border-l-[#007AFF]">
+          <div class="flex items-center justify-between"><h3 class="font-bold text-[15px] text-[#007AFF]">Vapeur seule (Steam)</h3><span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#007AFF]/12 text-[#007AFF]">38–100°C</span></div>
+          <p class="text-[13px] ios-text-secondary mt-1.5 leading-relaxed">Cuisson douce préservant vitamines et textures. Parfait pour légumes, riz, poissons délicats, œufs vapeur, cheesecakes et stérilisation.</p>
+        </div>
+        <div class="ios-surface rounded-3xl p-4 border-l-4 border-l-[#FF9500]">
+          <div class="flex items-center justify-between"><h3 class="font-bold text-[15px] text-[#FF9500]">Airfry seul (Chaleur pulsée)</h3><span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FF9500]/12 text-[#FF9500]">80–200°C</span></div>
+          <p class="text-[13px] ios-text-secondary mt-1.5 leading-relaxed">Circulation d’air rapide sans eau. Idéal pour frites, ailes épicées, chips de parmesan, camembert rôti et torréfaction.</p>
+        </div>
+        <div class="ios-surface rounded-3xl p-4 border-l-4 border-l-[#FF2D55]">
+          <div class="flex items-center justify-between"><h3 class="font-bold text-[15px] text-[#FF2D55]">Pâtisserie / Gâteaux</h3><span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FF2D55]/12 text-[#FF2D55]">100–175°C</span></div>
+          <p class="text-[13px] ios-text-secondary mt-1.5 leading-relaxed">Baissez de 20°C vs four traditionnel. Utilisez Steam + Airfry pour éviter de dessécher les cakes et gâteaux keto à la poudre d’amande.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : MINUTEUR -->
+    <section id="tab-minuteur" class="hidden space-y-4">
+      <div class="ios-surface rounded-3xl p-6 flex flex-col items-center space-y-5">
+        <div class="text-center">
+          <p id="timerLabel" class="text-[17px] font-bold ios-text-primary">Minuteur libre</p>
+          <p id="timerSubLabel" class="text-[13px] ios-text-secondary">Prêt à démarrer</p>
+        </div>
+
+        <!-- Anneau SVG -->
+        <div class="relative w-60 h-60 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 220 220">
+            <circle cx="110" cy="110" r="96" fill="none" stroke="var(--ring-track)" stroke-width="14" />
+            <circle id="timerRing" cx="110" cy="110" r="96" fill="none" stroke="#007AFF" stroke-width="14" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timerDisplay" class="text-5xl font-extrabold tabular-nums tracking-tight ios-text-primary">10:00</span>
+            <span id="halfAlertBadge" class="hidden mt-2 text-[11px] font-bold px-3 py-0.5 rounded-full bg-[#FF9500]/18 text-[#FF9500]">Mi-cuisson : Secouer !</span>
+          </div>
+        </div>
+
+        <!-- Contrôles -->
+        <div class="flex items-center gap-2.5 w-full justify-center">
+          <button id="timerToggleBtn" type="button" class="flex-1 max-w-[160px] py-3.5 rounded-2xl bg-[#007AFF] text-white font-bold text-[15px] active:opacity-80 transition">Démarrer</button>
+          <button id="timerPlusBtn" type="button" class="px-4 py-3.5 rounded-2xl ios-elevated ios-text-primary font-bold text-sm active:opacity-75 transition">+1 min</button>
+          <button id="timerResetBtn" type="button" class="px-4 py-3.5 rounded-2xl ios-elevated ios-text-secondary font-semibold text-sm active:opacity-75 transition">Reset</button>
+        </div>
+
+        <!-- Raccourcis -->
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <button data-preset-min="4" type="button" class="quick-min px-3.5 py-2 rounded-full ios-elevated text-xs font-semibold ios-text-primary active:opacity-75 transition">4 min</button>
+          <button data-preset-min="8" type="button" class="quick-min px-3.5 py-2 rounded-full ios-elevated text-xs font-semibold ios-text-primary active:opacity-75 transition">8 min</button>
+          <button data-preset-min="12" type="button" class="quick-min px-3.5 py-2 rounded-full ios-elevated text-xs font-semibold ios-text-primary active:opacity-75 transition">12 min</button>
+          <button data-preset-min="15" type="button" class="quick-min px-3.5 py-2 rounded-full ios-elevated text-xs font-semibold ios-text-primary active:opacity-75 transition">15 min</button>
+          <button data-preset-min="20" type="button" class="quick-min px-3.5 py-2 rounded-full ios-elevated text-xs font-semibold ios-text-primary active:opacity-75 transition">20 min</button>
+          <button data-preset-min="30" type="button" class="quick-min px-3.5 py-2 rounded-full ios-elevated text-xs font-semibold ios-text-primary active:opacity-75 transition">30 min</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : FAVORIS & ENTRETIEN -->
+    <section id="tab-favoris" class="hidden space-y-4">
+      <div class="ios-surface rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[18px] font-bold">Mes favoris</h2>
+          <span id="favCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#007AFF]/12 text-[#007AFF]">0</span>
+        </div>
+        <div id="favoritesList" class="space-y-2 text-[13px] ios-text-secondary">Aucun favori pour le moment. Touchez le cœur sur une recette.</div>
+      </div>
+
+      <!-- Préréglage personnalisé -->
+      <form id="customPresetForm" class="ios-surface rounded-3xl p-4 space-y-3">
+        <h2 class="text-[18px] font-bold">Ajouter un préréglage</h2>
+        <input id="customName" type="text" required placeholder="Nom du plat (ex. Quiche sans pâte)" class="ios-input w-full px-3.5 py-3 rounded-xl text-[14px]" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="customCategory" class="ios-input px-3 py-3 rounded-xl text-xs font-medium">
+            <option value="Steam + Airfry">Steam + Airfry</option>
+            <option value="Vapeur">Vapeur</option>
+            <option value="Airfry">Airfry</option>
+            <option value="Low-Carb / Keto">Low-Carb / Keto</option>
+            <option value="Gâteaux">Gâteaux</option>
+            <option value="Recettes">Recettes</option>
+            <option value="Usages Malins">Usages Malins</option>
+            <option value="Réchauffage & Soin">Réchauffage &amp; Soin</option>
+          </select>
+          <select id="customMode" class="ios-input px-3 py-3 rounded-xl text-xs font-medium">
+            <option value="Steam + Airfry">Mode Steam + Airfry</option>
+            <option value="Vapeur">Mode Vapeur</option>
+            <option value="Airfry">Mode Airfry</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="customTemp" type="number" min="35" max="200" value="180" class="ios-input px-3.5 py-3 rounded-xl text-sm" placeholder="Temp °C" />
+          <input id="customTime" type="number" min="1" max="90" value="15" class="ios-input px-3.5 py-3 rounded-xl text-sm" placeholder="Min" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-[#007AFF] text-white text-[14px] font-bold active:opacity-80 transition">Enregistrer le préréglage</button>
+      </form>
+
+      <!-- Checklist d'entretien -->
+      <div class="ios-surface rounded-3xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[18px] font-bold">Checklist d’entretien</h2>
+          <button id="resetCareBtn" type="button" class="text-xs font-semibold text-[#007AFF]">Réinitialiser</button>
+        </div>
+        <div id="careChecklist" class="space-y-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barre d'onglets flottante Liquid Glass (SEULE zone avec backdrop-filter) -->
+  <div id="floatingTabWrap" class="tab-bar-wrap">
+    <nav class="tab-bar" aria-label="Navigation principale">
+      <button data-tab="repas" type="button" class="tab-btn active">
+        <span class="text-[19px] leading-none">🍽️</span>
+        <span class="text-[10px] font-semibold">Repas</span>
+      </button>
+      <button data-tab="modes" type="button" class="tab-btn">
+        <span class="text-[19px] leading-none">⚡</span>
+        <span class="text-[10px] font-semibold">Modes</span>
+      </button>
+      <button data-tab="minuteur" type="button" class="tab-btn">
+        <span class="text-[19px] leading-none">⏱️</span>
+        <span class="text-[10px] font-semibold">Minuteur</span>
+      </button>
+      <button data-tab="favoris" type="button" class="tab-btn">
+        <span class="text-[19px] leading-none">❤️</span>
+        <span class="text-[10px] font-semibold">Favoris</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Voile + Bottom Sheet (fermés et display: none par défaut) -->
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+  <div id="detailSheet" class="detail-sheet" role="dialog" aria-modal="true">
+    <div class="pt-3 pb-2 flex justify-center shrink-0">
+      <div class="w-10 h-1.5 rounded-full bg-gray-400/50"></div>
+    </div>
+    <div id="sheetContent" class="px-5 pb-4 overflow-y-auto space-y-4"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TOGGLE LIGHT / DARK MODE (persistant dans localStorage)
+    // =========================================================================
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+
+    function getActiveTheme() {
+      const explicit = document.documentElement.getAttribute('data-theme');
+      if (explicit === 'light' || explicit === 'dark') return explicit;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function updateThemeIcon() {
+      const isDark = getActiveTheme() === 'dark';
+      iconSun.classList.toggle('hidden', !isDark);
+      iconMoon.classList.toggle('hidden', isDark);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = getActiveTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('airfryer_theme', next); } catch (e) {}
+      updateThemeIcon();
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        try {
+          if (!localStorage.getItem('airfryer_theme')) updateThemeIcon();
+        } catch (e) { updateThemeIcon(); }
+      });
+    }
+    updateThemeIcon();
+
+    // =========================================================================
+    // 55 RECETTES & USAGES COMPLETS CODÉS EN DUR
+    // =========================================================================
+    const PRESETS = [
+      // 1-14 : Bases
+      { id: 'saumon-croustillant', name: 'Saumon croustillant', emoji: '🐟', mode: 'Steam + Airfry', temp: 190, time: 12, water: '150 ml', category: ['Steam + Airfry', 'Low-Carb / Keto'], tip: 'Peau vers le bas les 2 premières minutes ou légère couche d’huile pour une peau ultra-craquante et un cœur fondant.', shake: 'Inutile de retourner' },
+      { id: 'poulet-roti-entier', name: 'Poulet rôti entier', emoji: '🍗', mode: 'Steam + Airfry', temp: 180, time: 45, water: 'Réservoir plein', category: ['Steam + Airfry', 'Low-Carb / Keto'], tip: 'La vapeur garde les blancs juteux. Terminez les 5 dernières minutes sans vapeur si vous aimez la peau très dorée.', shake: 'Retourner à 25 min' },
+      { id: 'pain-maison-croustillant', name: 'Pain maison croustillant', emoji: '🍞', mode: 'Steam + Airfry', temp: 180, time: 25, water: '150 ml', category: ['Steam + Airfry'], tip: 'La vapeur initiale permet une belle levée au four et une croûte digne d’une boulangerie.', shake: 'Inutile de retourner' },
+      { id: 'legumes-rotis-fondants', name: 'Légumes rôtis fondants', emoji: '🥕', mode: 'Steam + Airfry', temp: 190, time: 15, water: '150 ml', category: ['Steam + Airfry'], tip: 'Courgettes, carottes, poivrons : fondants dedans et caramélisés dehors avec une cuillère d’huile d’olive.', shake: 'Secouer à 8 min' },
+      { id: 'brocoli-vapeur-parfait', name: 'Brocoli vapeur parfait', emoji: '🥦', mode: 'Vapeur', temp: 100, time: 8, water: 'Réservoir 1/2', category: ['Vapeur', 'Low-Carb / Keto'], tip: 'Reste vert vif et légèrement croquant. Assaisonnez d’un filet d’huile d’olive et citron après cuisson.', shake: 'Inutile de retourner' },
+      { id: 'riz-blanc-vapeur', name: 'Riz blanc vapeur', emoji: '🍚', mode: 'Vapeur', temp: 100, time: 25, water: 'Réservoir plein', category: ['Vapeur'], tip: 'Rincez le riz, mettez 1 volume de riz pour 1,5 volume d’eau dans un plat Pyrex résistant à la chaleur.', shake: 'Égrener à la fourchette' },
+      { id: 'dim-sum-raviolis-vapeur', name: 'Dim Sum & Raviolis vapeur', emoji: '🥟', mode: 'Vapeur', temp: 100, time: 10, water: 'Réservoir 1/2', category: ['Vapeur'], tip: 'Tapissez la grille d’une feuille de papier cuisson perforée pour éviter que la pâte ne colle.', shake: 'Inutile de retourner' },
+      { id: 'filet-cabillaud-vapeur', name: 'Filet de cabillaud vapeur', emoji: '🐠', mode: 'Vapeur', temp: 100, time: 12, water: 'Réservoir 1/2', category: ['Vapeur', 'Low-Carb / Keto'], tip: 'Cuisson ultra-douce avec herbes, rondelle de citron et filet d’huile d’olive. Ne sèche jamais.', shake: 'Inutile de retourner' },
+      { id: 'frites-classiques-croustillantes', name: 'Frites classiques croustillantes', emoji: '🍟', mode: 'Airfry', temp: 190, time: 18, water: 'Sans eau', category: ['Airfry'], tip: 'Trempez les frites maison 20 min dans l’eau froide puis séchez-les bien avant de les huiler légèrement.', shake: 'Secouer à 9 min' },
+      { id: 'ailes-poulet-epicees', name: 'Ailes de poulet épicées', emoji: '🌶️', mode: 'Airfry', temp: 200, time: 18, water: 'Sans eau', category: ['Airfry', 'Low-Carb / Keto'], tip: 'Paprika fumé, ail en poudre et pincée de levure chimique pour une peau ultra-croustillante.', shake: 'Secouer à 9 min' },
+      { id: 'frites-celeri-rave', name: 'Frites de céleri-rave', emoji: '🥬', mode: 'Airfry', temp: 190, time: 20, water: 'Sans eau', category: ['Low-Carb / Keto', 'Airfry'], tip: 'Excellente alternative keto aux frites classiques. Espacez bien les bâtonnets dans le panier.', shake: 'Secouer à 10 min' },
+      { id: 'puree-chou-fleur-brocoli', name: 'Purée de chou-fleur & brocoli', emoji: '🥣', mode: 'Vapeur', temp: 100, time: 12, water: 'Réservoir 1/2', category: ['Low-Carb / Keto', 'Vapeur'], tip: 'Mixez encore chaud avec beurre, crème épaisse, sel et noix de muscade pour une texture soyeuse.', shake: 'Inutile de retourner' },
+      { id: 'rechauffer-pizza-gratin', name: 'Réchauffer pizza / gratin', emoji: '🍕', mode: 'Steam + Airfry', temp: 160, time: 4, water: '100 ml', category: ['Réchauffage & Soin', 'Steam + Airfry'], tip: 'La vapeur empêche le fromage de durcir et l’air chaud rend la pâte de nouveau croustillante.', shake: 'Inutile de retourner' },
+      { id: 'nettoyage-vapeur-cuve', name: 'Nettoyage vapeur cuve', emoji: '🧽', mode: 'Vapeur', temp: 100, time: 15, water: 'Réservoir 1/2', category: ['Réchauffage & Soin', 'Vapeur'], tip: 'Décolle les graisses incrustées sans produit chimique. Laissez tiédir puis essuyez avec une éponge douce.', shake: 'Essuyer après refroidissement' },
+
+      // 15-19 : Gâteaux & Desserts
+      { id: 'cake-gateau-yaourt', name: 'Cake / Gâteau au yaourt', emoji: '🍰', mode: 'Steam + Airfry', temp: 160, time: 30, water: '150 ml', category: ['Gâteaux', 'Steam + Airfry'], tip: 'Utilisez un moule silicone ou métal adapté. Piquez le centre avec la lame d’un couteau pour vérifier la cuisson.', shake: 'Couvrir d’alu si le dessus dore trop vite' },
+      { id: 'gateau-keto-amande', name: 'Gâteau Keto à la poudre d’amande', emoji: '🥧', mode: 'Steam + Airfry', temp: 155, time: 28, water: '150 ml', category: ['Gâteaux', 'Low-Carb / Keto', 'Steam + Airfry'], tip: 'La vapeur est magique pour les farines d’amande et coco qui ont tendance à sécher au four classique.', shake: 'Vérifier à 22 min' },
+      { id: 'muffins-cupcakes', name: 'Muffins & Cupcakes', emoji: '🧁', mode: 'Airfry', temp: 160, time: 14, water: 'Sans eau', category: ['Gâteaux', 'Airfry'], tip: 'Directement dans des caissettes en silicone. Ne remplissez qu’aux 2/3 pour une jolie bosse.', shake: 'Inutile de retourner' },
+      { id: 'fondant-chocolat', name: 'Fondant au chocolat', emoji: '🍫', mode: 'Airfry', temp: 160, time: 11, water: 'Sans eau', category: ['Gâteaux', 'Airfry'], tip: '10 à 12 min pour un cœur bien coulant. Servez tiède dès la sortie.', shake: 'Inutile de retourner' },
+      { id: 'cheesecake-flan-vapeur', name: 'Cheesecake / Flan vapeur', emoji: '🍮', mode: 'Vapeur', temp: 100, time: 30, water: 'Réservoir plein', category: ['Gâteaux', 'Vapeur'], tip: 'Couvrez le moule de papier sulfurisé ou alu pour éviter les gouttes de condensation. Remplace le bain-marie.', shake: 'Refroidir 2h au frigo' },
+
+      // 20-41 : Recettes supplémentaires
+      { id: 'magret-canard', name: 'Magret de canard', emoji: '🦆', mode: 'Steam + Airfry', temp: 190, time: 14, water: '100 ml', category: ['Steam + Airfry', 'Low-Carb / Keto'], tip: 'Quadrillez la peau sans entamer la chair. Départ peau vers le bas pour faire fondre le gras.', shake: 'Retourner à 8 min' },
+      { id: 'pave-thon-mi-cuit', name: 'Pavé de thon mi-cuit', emoji: '🍣', mode: 'Airfry', temp: 190, time: 6, water: 'Sans eau', category: ['Airfry', 'Low-Carb / Keto'], tip: 'Saisit l’extérieur en laissant le cœur rosé. Un peu de sésame et sauce soja au service.', shake: 'Retourner à 3 min' },
+      { id: 'crevettes-ail', name: 'Crevettes à l’ail', emoji: '🍤', mode: 'Airfry', temp: 190, time: 8, water: 'Sans eau', category: ['Airfry', 'Low-Carb / Keto'], tip: 'Mélangez avec huile d’olive, ail haché, persil et pointe de piment avant cuisson.', shake: 'Secouer à 4 min' },
+      { id: 'cote-porc-moelleuse', name: 'Côte de porc moelleuse', emoji: '🥩', mode: 'Steam + Airfry', temp: 185, time: 14, water: '150 ml', category: ['Steam + Airfry', 'Low-Carb / Keto'], tip: 'Fini la viande sèche ! La vapeur conserve toute la tendreté de la côte de porc.', shake: 'Retourner à 7 min' },
+      { id: 'boulettes-boeuf-maison', name: 'Boulettes de bœuf maison', emoji: '🧆', mode: 'Steam + Airfry', temp: 185, time: 12, water: '100 ml', category: ['Steam + Airfry', 'Low-Carb / Keto'], tip: 'Bien dorées dehors et moelleuses à cœur. Idéales en meal prep.', shake: 'Secouer à 6 min' },
+      { id: 'cuisses-poulet-croustillantes', name: 'Cuisses de poulet croustillantes', emoji: '🍗', mode: 'Airfry', temp: 195, time: 22, water: 'Sans eau', category: ['Airfry', 'Low-Carb / Keto'], tip: 'Séchez bien la peau avec du papier absorbant avant d’assaisonner pour un résultat ultra-croustillant.', shake: 'Retourner à 11 min' },
+      { id: 'patates-douces-roties', name: 'Patates douces rôties', emoji: '🍠', mode: 'Steam + Airfry', temp: 190, time: 18, water: '150 ml', category: ['Steam + Airfry'], tip: 'Coupées en cubes réguliers, fondantes au centre et légèrement caramélisées.', shake: 'Secouer à 9 min' },
+      { id: 'chou-fleur-roti-curry', name: 'Chou-fleur rôti au curry', emoji: '🥦', mode: 'Airfry', temp: 190, time: 16, water: 'Sans eau', category: ['Airfry', 'Low-Carb / Keto'], tip: 'Enrobez les fleurettes d’huile d’olive, curry, curcuma et sel.', shake: 'Secouer à 8 min' },
+      { id: 'courgettes-farcies', name: 'Courgettes farcies', emoji: '🥒', mode: 'Steam + Airfry', temp: 180, time: 20, water: '150 ml', category: ['Steam + Airfry', 'Low-Carb / Keto'], tip: 'La chair reste fondante et le fromage sur le dessus gratine parfaitement.', shake: 'Inutile de retourner' },
+      { id: 'asperges-vertes-vapeur', name: 'Asperges vertes vapeur', emoji: '🥬', mode: 'Vapeur', temp: 100, time: 6, water: 'Réservoir 1/2', category: ['Vapeur', 'Low-Carb / Keto'], tip: 'Coupez les pieds ligneux. Juste croquantes avec parmesan râpé ou sauce mousseline.', shake: 'Inutile de retourner' },
+      { id: 'haricots-verts-croquants', name: 'Haricots verts croquants', emoji: '🫛', mode: 'Vapeur', temp: 100, time: 8, water: 'Réservoir 1/2', category: ['Vapeur', 'Low-Carb / Keto'], tip: 'Passez-les avec une noisette de beurre et de l’ail persillé en fin de cuisson.', shake: 'Inutile de retourner' },
+      { id: 'artichauts-entiers-vapeur', name: 'Artichauts entiers vapeur', emoji: '🌿', mode: 'Vapeur', temp: 100, time: 25, water: 'Réservoir plein', category: ['Vapeur', 'Low-Carb / Keto'], tip: 'Vérifiez la cuisson en tirant une feuille extérieure : elle doit se détacher facilement.', shake: 'Inutile de retourner' },
+      { id: 'carottes-glacees-vapeur', name: 'Carottes glacées vapeur', emoji: '🥕', mode: 'Vapeur', temp: 100, time: 12, water: 'Réservoir 1/2', category: ['Vapeur'], tip: 'Rondelles régulières. Mélangez avec un filet de miel ou sirop d’érable et beurre chaud.', shake: 'Inutile de retourner' },
+      { id: 'pommes-terre-grenaille', name: 'Pommes de terre grenaille', emoji: '🥔', mode: 'Steam + Airfry', temp: 195, time: 20, water: '150 ml', category: ['Steam + Airfry'], tip: 'Coupez en deux, huile d’olive, romarin et fleur de sel : peau fine et dorée.', shake: 'Secouer à 10 min' },
+      { id: 'pain-keto-amande-psyllium', name: 'Pain Keto amande & psyllium', emoji: '🍞', mode: 'Steam + Airfry', temp: 165, time: 35, water: '150 ml', category: ['Low-Carb / Keto', 'Steam + Airfry'], tip: 'Attendez le refroidissement complet avant de trancher pour une mie parfaite.', shake: 'Inutile de retourner' },
+      { id: 'chips-parmesan', name: 'Chips de parmesan', emoji: '🧀', mode: 'Airfry', temp: 180, time: 5, water: 'Sans eau', category: ['Low-Carb / Keto', 'Airfry'], tip: 'Petits tas de parmesan râpé sur papier cuisson. Laissez refroidir 2 min pour qu’elles durcissent.', shake: 'Inutile de retourner' },
+      { id: 'poivrons-grilles-keto', name: 'Poivrons grillés keto', emoji: '🫑', mode: 'Airfry', temp: 200, time: 14, water: 'Sans eau', category: ['Low-Carb / Keto', 'Airfry'], tip: 'Enfermez-les 5 min dans un bol couvert après cuisson pour peler la peau sans effort.', shake: 'Retourner à 7 min' },
+      { id: 'saumon-gravlax-tiedi', name: 'Saumon gravlax tiédi vapeur', emoji: '🐟', mode: 'Vapeur', temp: 80, time: 8, water: '150 ml', category: ['Low-Carb / Keto', 'Vapeur'], tip: 'Cuisson basse température ultra-nacrée, idéale avec une sauce à l’aneth.', shake: 'Inutile de retourner' },
+      { id: 'brownie-sans-sucre-keto', name: 'Brownie sans sucre keto', emoji: '🍫', mode: 'Steam + Airfry', temp: 160, time: 18, water: '100 ml', category: ['Gâteaux', 'Low-Carb / Keto', 'Steam + Airfry'], tip: 'Texture dense et fondante. Encore meilleur le lendemain après passage au frais.', shake: 'Inutile de retourner' },
+      { id: 'clafoutis-fruits', name: 'Clafoutis aux fruits', emoji: '🍒', mode: 'Airfry', temp: 165, time: 25, water: 'Sans eau', category: ['Gâteaux', 'Airfry'], tip: 'Cerises, pommes ou poires : utilisez un plat en céramique ou Pyrex bien beurré.', shake: 'Inutile de retourner' },
+      { id: 'creme-caramel-vapeur', name: 'Crème caramel vapeur', emoji: '🍮', mode: 'Vapeur', temp: 100, time: 22, water: 'Réservoir plein', category: ['Gâteaux', 'Vapeur'], tip: 'Couvrez chaque ramequin de film résistant à la chaleur ou alu pour une surface lisse sans bulles.', shake: 'Refroidir 3h au frigo' },
+      { id: 'pommes-roties-cannelle', name: 'Pommes rôties à la cannelle', emoji: '🍎', mode: 'Airfry', temp: 175, time: 16, water: 'Sans eau', category: ['Gâteaux', 'Airfry'], tip: 'Évidez les pommes et glissez une noisette de beurre et de cannelle au centre.', shake: 'Inutile de retourner' },
+
+      // 42-48 : 7 Recettes salées originales
+      { id: 'oeufs-mollets-vapeur', name: 'Œufs mollets vapeur', emoji: '🥚', mode: 'Vapeur', temp: 100, time: 8, water: 'Réservoir 1/2', category: ['Recettes', 'Vapeur', 'Low-Carb / Keto'], tip: 'Plongez aussitôt dans l’eau froide. La coquille se retire sans effort grâce à la vapeur.', shake: 'Refroidir à l’eau froide' },
+      { id: 'oeufs-durs-vapeur', name: 'Œufs durs vapeur', emoji: '🥚', mode: 'Vapeur', temp: 100, time: 11, water: 'Réservoir 1/2', category: ['Recettes', 'Vapeur', 'Low-Carb / Keto'], tip: 'Sans casserole d’eau bouillante ! Jaune cuit juste comme il faut.', shake: 'Refroidir à l’eau froide' },
+      { id: 'cuisse-canard-confite-express', name: 'Cuisse de canard confite express', emoji: '🦆', mode: 'Steam + Airfry', temp: 180, time: 20, water: '150 ml', category: ['Recettes', 'Steam + Airfry', 'Low-Carb / Keto'], tip: 'Attendrit la viande grâce à la vapeur tout en rendant la peau ultra-croustillante.', shake: 'Retourner à 10 min' },
+      { id: 'camembert-mont-dor-roti', name: 'Camembert / Mont d’Or rôti', emoji: '🧀', mode: 'Airfry', temp: 180, time: 11, water: 'Sans eau', category: ['Recettes', 'Airfry', 'Low-Carb / Keto'], tip: 'Retirez le plastique, entourez la boîte en bois d’alu. Ajoutez ail et thym.', shake: 'Inutile de retourner' },
+      { id: 'aubergines-miso', name: 'Aubergines fondantes façon miso', emoji: '🍆', mode: 'Steam + Airfry', temp: 190, time: 16, water: '150 ml', category: ['Recettes', 'Steam + Airfry', 'Low-Carb / Keto'], tip: 'Quadrillez la chair. 10 min vapeur puis badigeonnez de pâte miso/huile de sésame et finissez à l’airfry.', shake: 'Badigeonner à 10 min' },
+      { id: 'gratin-dauphinois-express', name: 'Gratin dauphinois / chou-fleur express', emoji: '🥘', mode: 'Steam + Airfry', temp: 170, time: 25, water: 'Réservoir plein', category: ['Recettes', 'Steam + Airfry'], tip: 'La vapeur cuit les légumes dans la crème sans brûler le fromage sur le dessus.', shake: 'Inutile de retourner' },
+      { id: 'nems-samoussas-gyozas', name: 'Nems, samoussas & gyozas', emoji: '🥟', mode: 'Steam + Airfry', temp: 190, time: 10, water: '100 ml', category: ['Recettes', 'Steam + Airfry'], tip: 'Cœur juteux façon restaurant et extérieur doré. Ajoutez un léger spray d’huile.', shake: 'Retourner à 5 min' },
+
+      // 49-55 : 7 Usages malins du quotidien
+      { id: 'faire-lever-pate-etuve', name: 'Faire lever une pâte (Étuve)', emoji: '🥖', mode: 'Vapeur', temp: 38, time: 30, water: '150 ml', category: ['Usages Malins', 'Vapeur', 'Gâteaux'], tip: 'Crée une atmosphère chaude et humide qui double le volume de la pâte à pain ou brioche 2x plus vite.', shake: 'Vérifier le volume à 20 min' },
+      { id: 'decongeler-sans-cuire-bords', name: 'Décongeler sans cuire les bords', emoji: '❄️', mode: 'Airfry', temp: 80, time: 8, water: 'Sans eau', category: ['Usages Malins', 'Airfry', 'Réchauffage & Soin'], tip: 'Plus homogène et moins caoutchouteux que le micro-ondes pour viandes, poissons ou pain.', shake: 'Retourner à 4 min' },
+      { id: 'fondre-chocolat-beurre', name: 'Fondre chocolat ou beurre (Bain-marie)', emoji: '🧈', mode: 'Vapeur', temp: 90, time: 4, water: '150 ml', category: ['Usages Malins', 'Vapeur', 'Gâteaux'], tip: 'Dans un bol Pyrex résistant à la chaleur : remplace le bain-marie sans aucun risque de brûler.', shake: 'Mélanger à la sortie' },
+      { id: 'torrefier-fruits-secs', name: 'Torréfier amandes, noisettes & noix', emoji: '🌰', mode: 'Airfry', temp: 160, time: 7, water: 'Sans eau', category: ['Usages Malins', 'Airfry', 'Low-Carb / Keto'], tip: 'Étalez en une seule couche. Parfait pour praliné maison ou toppings croquants.', shake: 'Secouer à 3–4 min' },
+      { id: 'steriliser-bocaux', name: 'Stériliser petits bocaux & couvercles', emoji: '🫙', mode: 'Vapeur', temp: 100, time: 10, water: 'Réservoir plein', category: ['Usages Malins', 'Vapeur', 'Réchauffage & Soin'], tip: 'Placez les bocaux propres tête en bas sur la grille. Laissez sécher sur un torchon propre.', shake: 'Inutile de retourner' },
+      { id: 'chips-kale-herbes-sechees', name: 'Chips de kale / herbes séchées', emoji: '🌿', mode: 'Airfry', temp: 90, time: 25, water: 'Sans eau', category: ['Usages Malins', 'Airfry', 'Low-Carb / Keto'], tip: 'Basse température pour déshydrater vos herbes aromatiques ou faire des chips de kale croustillantes.', shake: 'Vérifier à 18 min' },
+      { id: 'rafraichir-viennoiseries-pain', name: 'Rafraîchir viennoiseries & pain rassis', emoji: '🥐', mode: 'Steam + Airfry', temp: 160, time: 4, water: '100 ml', category: ['Usages Malins', 'Steam + Airfry', 'Réchauffage & Soin'], tip: 'Effet sortie de boulangerie : mie souple et croûte craquante en 4 minutes chrono.', shake: 'Inutile de retourner' }
+    ];
+
+    const CARE_ITEMS = [
+      { id: 'care-tank', text: 'Vider et rincer le réservoir d’eau après usage' },
+      { id: 'care-basket', text: 'Laver la grille et le tiroir (eau chaude savonneuse)' },
+      { id: 'care-steam', text: 'Lancer un cycle Vapeur nettoyage (100°C, 15 min) / semaine' },
+      { id: 'care-descale', text: 'Détartrer le circuit vapeur si eau calcaire (1x / mois)' }
+    ];
+
+    // État persistant localStorage
+    let currentFilter = 'Tout';
+    let searchQuery = '';
+    let favorites = [];
+    let customPresets = [];
+    let careState = {};
+    try {
+      favorites = JSON.parse(localStorage.getItem('psaf_favs') || '[]');
+      customPresets = JSON.parse(localStorage.getItem('psaf_custom') || '[]');
+      careState = JSON.parse(localStorage.getItem('psaf_care') || '{}');
+    } catch (e) {}
+
+    // Références DOM
+    const mealsGrid = document.getElementById('mealsGrid');
+    const mealCountLabel = document.getElementById('mealCountLabel');
+    const searchInput = document.getElementById('searchInput');
+    const bakeryBanner = document.getElementById('bakeryBanner');
+    const smartBanner = document.getElementById('smartBanner');
+    const quickResetBtn = document.getElementById('quickResetBtn');
+    const floatingTabWrap = document.getElementById('floatingTabWrap');
+    const sheet = document.getElementById('detailSheet');
+    const backdrop = document.getElementById('sheetBackdrop');
+    const sheetContent = document.getElementById('sheetContent');
+
+    function getAllItems() {
+      return [...PRESETS, ...customPresets];
+    }
+
+    function modeStyle(mode) {
+      if (mode === 'Vapeur') return { bg: 'bg-[#007AFF]/12', text: 'text-[#007AFF]' };
+      if (mode === 'Airfry') return { bg: 'bg-[#FF9500]/12', text: 'text-[#FF9500]' };
+      return { bg: 'bg-[#5856D6]/12', text: 'text-[#5856D6]' };
+    }
+
+    function updateFilterChipsUI() {
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        const active = c.dataset.filter === currentFilter;
+        if (active) {
+          c.classList.add('bg-[#007AFF]', 'text-white');
+          c.classList.remove('ios-surface');
+        } else {
+          c.classList.remove('bg-[#007AFF]', 'text-white');
+          c.classList.add('ios-surface');
+        }
+      });
+    }
+
+    function renderMeals() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = getAllItems().filter(item => {
+        const matchFilter = currentFilter === 'Tout' || (item.category && item.category.includes(currentFilter));
+        const matchSearch = !q || item.name.toLowerCase().includes(q) || item.mode.toLowerCase().includes(q) || (item.tip && item.tip.toLowerCase().includes(q));
+        return matchFilter && matchSearch;
+      });
+
+      mealCountLabel.textContent = `${filtered.length} recette${filtered.length > 1 ? 's' : ''} & usages`;
+      bakeryBanner.classList.toggle('hidden', currentFilter !== 'Gâteaux');
+      smartBanner.classList.toggle('hidden', currentFilter !== 'Usages Malins');
+      quickResetBtn.classList.toggle('hidden', currentFilter === 'Tout' && !q);
+
+      if (filtered.length === 0) {
+        mealsGrid.innerHTML = `<div class="ios-surface rounded-3xl p-6 text-center text-sm ios-text-secondary">Aucun résultat pour cette recherche.</div>`;
+        return;
+      }
+
+      mealsGrid.innerHTML = filtered.map(item => {
+        const mc = modeStyle(item.mode);
+        const isFav = favorites.includes(item.id);
+        return `
+          <div class="meal-card ios-surface rounded-2xl p-3.5 flex items-center gap-3 active:opacity-80 transition cursor-pointer" data-id="${item.id}">
+            <div class="w-12 h-12 rounded-2xl ios-elevated flex items-center justify-center text-2xl shrink-0">${item.emoji || '🍽️'}</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-[15px] ios-text-primary truncate">${item.name}</h3>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${mc.bg} ${mc.text}">${item.mode}</span>
+                <span class="text-[12px] font-semibold ios-text-secondary">${item.temp}°C</span>
+                <span class="text-[11px] ios-text-tertiary">•</span>
+                <span class="text-[12px] font-semibold ios-text-secondary">${item.time} min</span>
+              </div>
+            </div>
+            <button type="button" class="fav-toggle w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 active:opacity-60 transition" data-fav-id="${item.id}" aria-label="Favori">
+              ${isFav ? '❤️' : '🤍'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.meal-card').forEach(card => {
+        card.addEventListener('click', e => {
+          if (e.target.closest('.fav-toggle')) return;
+          const item = getAllItems().find(x => x.id === card.dataset.id);
+          if (item) openSheet(item);
+        });
+      });
+
+      document.querySelectorAll('.fav-toggle').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          toggleFavorite(btn.dataset.favId);
+        });
+      });
+    }
+
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(x => x !== id);
+      } else {
+        favorites.push(id);
+      }
+      try { localStorage.setItem('psaf_favs', JSON.stringify(favorites)); } catch (e) {}
+      renderMeals();
+      renderFavorites();
+    }
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentFilter = chip.dataset.filter;
+        updateFilterChipsUI();
+        renderMeals();
+      });
+    });
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderMeals();
+    });
+
+    quickResetBtn.addEventListener('click', () => {
+      currentFilter = 'Tout';
+      searchQuery = '';
+      searchInput.value = '';
+      updateFilterChipsUI();
+      renderMeals();
+    });
+
+    // Bottom Sheet
+    function openSheet(item) {
+      const mc = modeStyle(item.mode);
+      const isFav = favorites.includes(item.id);
+      sheetContent.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl ios-elevated flex items-center justify-center text-3xl shrink-0">${item.emoji || '🍽️'}</div>
+            <div>
+              <h2 class="text-[19px] font-extrabold ios-text-primary leading-tight">${item.name}</h2>
+              <span class="inline-block mt-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${mc.bg} ${mc.text}">${item.mode}</span>
+            </div>
+          </div>
+          <button id="closeSheetBtn" type="button" class="w-9 h-9 rounded-full ios-elevated ios-text-secondary font-bold active:opacity-70 transition">✕</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="ios-elevated rounded-2xl p-3"><div class="text-[10px] ios-text-tertiary font-semibold">TEMP.</div><div class="text-[17px] font-extrabold ios-text-primary">${item.temp}°C</div></div>
+          <div class="ios-elevated rounded-2xl p-3"><div class="text-[10px] ios-text-tertiary font-semibold">DURÉE</div><div class="text-[17px] font-extrabold ios-text-primary">${item.time} min</div></div>
+          <div class="ios-elevated rounded-2xl p-3"><div class="text-[10px] ios-text-tertiary font-semibold">EAU</div><div class="text-[12px] font-bold ios-text-primary mt-1">${item.water || 'Sans eau'}</div></div>
+        </div>
+        <div class="bg-[#007AFF]/10 border border-[#007AFF]/20 rounded-2xl p-3.5 text-[13px] space-y-1">
+          <div class="font-bold text-[#007AFF]">💡 Astuce pro</div>
+          <p class="ios-text-secondary leading-relaxed">${item.tip || 'Surveillez la coloration en fin de cuisson.'}</p>
+        </div>
+        <div class="ios-elevated rounded-2xl p-3 text-[13px] ios-text-secondary">
+          <strong class="ios-text-primary">Action mi-cuisson :</strong> ${item.shake || 'Inutile de retourner'}
+        </div>
+        <div class="flex gap-2.5 pt-1">
+          <button id="launchTimerBtn" type="button" class="flex-1 py-3.5 rounded-2xl bg-[#007AFF] text-white font-bold text-[15px] active:opacity-80 transition">⏱️ Lancer dans le Minuteur</button>
+          <button id="sheetFavBtn" type="button" class="w-14 rounded-2xl ios-elevated text-xl flex items-center justify-center active:opacity-70 transition">${isFav ? '❤️' : '🤍'}</button>
+        </div>
+      `;
+
+      floatingTabWrap.classList.add('hidden-by-sheet');
+      backdrop.classList.add('is-open');
+      sheet.classList.add('is-open');
+
+      document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('sheetFavBtn').addEventListener('click', () => {
+        toggleFavorite(item.id);
+        document.getElementById('sheetFavBtn').textContent = favorites.includes(item.id) ? '❤️' : '🤍';
+      });
+      document.getElementById('launchTimerBtn').addEventListener('click', () => {
+        loadTimer(item.time, item.name, `${item.mode} • ${item.temp}°C`);
+        closeSheet();
+        switchTab('minuteur');
+      });
+    }
+
+    function closeSheet() {
+      backdrop.classList.remove('is-open');
+      sheet.classList.remove('is-open');
+      floatingTabWrap.classList.remove('hidden-by-sheet');
+    }
+    backdrop.addEventListener('click', closeSheet);
+
+    // Navigation par onglets
+    function switchTab(tabName) {
+      ['repas', 'modes', 'minuteur', 'favoris'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Outil interactif "Que cuisinez-vous ?"
+    const helperMap = {
+      juteux: { title: 'Steam + Airfry (180–190°C)', desc: 'Ajoutez 150 ml d’eau : la vapeur préserve le moelleux tandis que l’air chaud dore l’extérieur.' },
+      vapeur: { title: 'Vapeur seule (100°C)', desc: 'Remplissez le réservoir à moitié ou plein selon la durée. Vitamines préservées.' },
+      croustillant: { title: 'Airfry seul (190–200°C)', desc: 'Sans eau. Espacez bien les aliments et secouez à mi-cuisson.' },
+      gateau: { title: 'Steam + Airfry ou Airfry (155–165°C)', desc: 'Baissez de 20°C par rapport à un four classique. Vapeur idéale pour cakes et gâteaux keto.' },
+      malin: { title: 'Vapeur douce (38–100°C)', desc: '38°C pour lever une pâte, 90°C pour fondre le chocolat, 100°C pour stériliser.' },
+      rechauffer: { title: 'Steam + Airfry (160°C, 4 min)', desc: 'Redonne le croustillant aux pizzas et viennoiseries sans les sécher.' }
+    };
+    document.querySelectorAll('.helper-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const info = helperMap[btn.dataset.helper];
+        const res = document.getElementById('helperResult');
+        res.classList.remove('hidden');
+        res.innerHTML = `<div class="font-bold ios-text-primary">Recommandation : ${info.title}</div><p class="ios-text-secondary">${info.desc}</p>`;
+      });
+    });
+
+    // Minuteur SVG + Web Audio API
+    let totalSec = 600;
+    let remainingSec = 600;
+    let timerInterval = null;
+    let halfAlertPlayed = false;
+    const RING_CIRC = 603.19;
+
+    function playBeep(freq = 880, duration = 0.25) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      document.getElementById('timerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const progress = totalSec > 0 ? remainingSec / totalSec : 0;
+      document.getElementById('timerRing').style.strokeDashoffset = String(RING_CIRC * (1 - progress));
+    }
+
+    function loadTimer(minutes, label = 'Minuteur libre', sub = 'Prêt à démarrer') {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      totalSec = minutes * 60;
+      remainingSec = totalSec;
+      halfAlertPlayed = false;
+      document.getElementById('timerLabel').textContent = label;
+      document.getElementById('timerSubLabel').textContent = sub;
+      document.getElementById('halfAlertBadge').classList.add('hidden');
+      document.getElementById('timerToggleBtn').textContent = 'Démarrer';
+      updateTimerUI();
+    }
+
+    document.getElementById('timerToggleBtn').addEventListener('click', () => {
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Reprendre';
+        return;
+      }
+      if (remainingSec <= 0) remainingSec = totalSec;
+      btn.textContent = 'Pause';
+      timerInterval = setInterval(() => {
+        remainingSec--;
+        if (!halfAlertPlayed && totalSec >= 120 && remainingSec === Math.floor(totalSec / 2)) {
+          halfAlertPlayed = true;
+          document.getElementById('halfAlertBadge').classList.remove('hidden');
+          playBeep(660, 0.35);
+        }
+        if (remainingSec <= 0) {
+          remainingSec = 0;
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = 'Démarrer';
+          document.getElementById('timerSubLabel').textContent = 'Terminé !';
+          playBeep(1046, 0.55);
+        }
+        updateTimerUI();
+      }, 1000);
+    });
+
+    document.getElementById('timerPlusBtn').addEventListener('click', () => {
+      remainingSec += 60;
+      totalSec += 60;
+      updateTimerUI();
+    });
+
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      loadTimer(Math.max(1, Math.round(totalSec / 60)));
+    });
+
+    document.querySelectorAll('.quick-min').forEach(btn => {
+      btn.addEventListener('click', () => loadTimer(Number(btn.dataset.presetMin)));
+    });
+
+    // Favoris & Préréglages personnalisés
+    function renderFavorites() {
+      const list = document.getElementById('favoritesList');
+      document.getElementById('favCountBadge').textContent = String(favorites.length);
+      const items = getAllItems().filter(x => favorites.includes(x.id));
+      if (items.length === 0) {
+        list.innerHTML = `<p class="text-[13px] ios-text-secondary">Aucun favori pour le moment. Touchez le cœur sur une recette.</p>`;
+        return;
+      }
+      list.innerHTML = items.map(item => `
+        <div class="flex items-center justify-between p-2.5 rounded-2xl ios-elevated">
+          <button type="button" class="open-fav flex items-center gap-2.5 text-left flex-1 min-w-0" data-id="${item.id}">
+            <span class="text-xl">${item.emoji || '🍽️'}</span>
+            <span class="font-semibold text-[13px] ios-text-primary truncate">${item.name}</span>
+          </button>
+          <button type="button" class="remove-fav text-xs text-red-500 font-semibold px-2.5 py-1" data-id="${item.id}">Retirer</button>
+        </div>
+      `).join('');
+      list.querySelectorAll('.open-fav').forEach(b => b.addEventListener('click', () => {
+        const it = getAllItems().find(x => x.id === b.dataset.id);
+        if (it) openSheet(it);
+      }));
+      list.querySelectorAll('.remove-fav').forEach(b => b.addEventListener('click', () => toggleFavorite(b.dataset.id)));
+    }
+
+    document.getElementById('customPresetForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('customName').value.trim();
+      if (!name) return;
+      const cat = document.getElementById('customCategory').value;
+      const mode = document.getElementById('customMode').value;
+      const temp = Number(document.getElementById('customTemp').value) || 180;
+      const time = Number(document.getElementById('customTime').value) || 15;
+      const newPreset = {
+        id: 'custom-' + Date.now(),
+        name,
+        emoji: '⭐',
+        mode,
+        temp,
+        time,
+        water: mode === 'Airfry' ? 'Sans eau' : '150 ml',
+        category: [cat, mode],
+        tip: 'Préréglage personnalisé.',
+        shake: 'Vérifier à mi-cuisson'
+      };
+      customPresets.push(newPreset);
+      try { localStorage.setItem('psaf_custom', JSON.stringify(customPresets)); } catch (e) {}
+      e.target.reset();
+      renderMeals();
+      renderFavorites();
+    });
+
+    // Checklist d'entretien
+    function renderCare() {
+      const box = document.getElementById('careChecklist');
+      box.innerHTML = CARE_ITEMS.map(c => {
+        const checked = !!careState[c.id];
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-xl ios-elevated cursor-pointer text-[13px]">
+            <input type="checkbox" class="care-check w-4 h-4 accent-[#007AFF]" data-id="${c.id}" ${checked ? 'checked' : ''} />
+            <span class="${checked ? 'line-through ios-text-tertiary' : 'ios-text-primary'}">${c.text}</span>
+          </label>
+        `;
+      }).join('');
+      box.querySelectorAll('.care-check').forEach(chk => {
+        chk.addEventListener('change', () => {
+          careState[chk.dataset.id] = chk.checked;
+          try { localStorage.setItem('psaf_care', JSON.stringify(careState)); } catch (e) {}
+          renderCare();
+        });
+      });
+    }
+
+    document.getElementById('resetCareBtn').addEventListener('click', () => {
+      careState = {};
+      try { localStorage.setItem('psaf_care', JSON.stringify(careState)); } catch (e) {}
+      renderCare();
+    });
+
+    // Initialisation immédiate avec les 55 entrées
+    renderMeals();
+    renderFavorites();
+    renderCare();
+    updateTimerUI();
+  </script>
+</body>
+</html>
