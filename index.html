@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AirFryer — Philips Steam Airfryer 5000</title>
+  <meta name="description" content="Guide de cuisson, préréglages, modes et minuteur hors-ligne pour Philips Steam Airfryer 5000 Mega." />
+  <meta name="theme-color" content="#1B3A5C" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E131B" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AirFryer" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('airfryer_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Barre supérieure collante translucide -->
+  <header class="tk-header">
+    <div class="tk-header-bar">
+      <button type="button" id="brandHomeBtn" class="tk-brand" aria-label="AirFryer — Retour aux recettes">
+        <span class="tk-brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M8.5 5.8C8.5 4.5 9.8 4.2 9.8 3M12 5.8C12 4.5 13.3 4.2 13.3 3M15.5 5.8C15.5 4.5 16.8 4.2 16.8 3" stroke="#4EC4C8" stroke-width="1.8" stroke-linecap="round" />
+            <rect x="4.5" y="7.8" width="15" height="2.6" rx="1.3" fill="#F0A948" />
+            <path d="M6 10.4H18V16.6C18 18.8 16.2 20.5 14 20.5H10C7.8 20.5 6 18.8 6 16.6V10.4Z" fill="#FFFFFF" />
+            <rect x="9.3" y="13.8" width="5.4" height="1.9" rx="0.95" fill="#1B3A5C" />
+          </svg>
+        </span>
+        <span class="tk-brand-name">AirFryer</span>
+      </button>
+
+      <nav class="tk-desktop-nav" aria-label="Navigation principale">
+        <button type="button" class="tk-nav-btn active" data-view="recettes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Recettes</span>
+        </button>
+        <button type="button" class="tk-nav-btn" data-view="modes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Modes</span>
+        </button>
+        <button type="button" class="tk-nav-btn" data-view="minuteur">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+          <span>Minuteur</span>
+          <span id="desktopTimerBadge" class="tk-timer-live-pill tabular" hidden>00:00</span>
+        </button>
+        <button type="button" class="tk-nav-btn" data-view="entretien">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Entretien</span>
+        </button>
+      </nav>
+
+      <div class="tk-header-actions">
+        <button type="button" id="themeToggleBtn" class="tk-icon-btn" aria-label="Basculer le thème" title="Basculer le thème">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" id="fullscreenBtn" class="tk-icon-btn" aria-label="Plein écran" title="Plein écran">
+          <svg id="iconFsEnter" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+          <svg id="iconFsExit" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="tk-main">
+    <!-- VUE 1 : RECETTES (CATALOGUE) -->
+    <section id="view-recettes" class="tk-view active" aria-label="Catalogue de recettes">
+      <div id="homeLayout" class="tk-home-layout">
+        <!-- Panneau latéral escamotable de filtres -->
+        <aside id="filterSidebar" class="tk-filter-sidebar" aria-label="Filtres du catalogue">
+          <div class="tk-filter-section">
+            <div class="tk-filter-heading">Collections</div>
+            <div id="sidebarCollections" class="tk-cat-list"></div>
+          </div>
+
+          <hr class="tk-divider" />
+
+          <div class="tk-filter-section">
+            <div class="tk-filter-heading">Modes de cuisson</div>
+            <div id="sidebarModes" class="tk-switch-list"></div>
+          </div>
+
+          <hr class="tk-divider" />
+
+          <div class="tk-filter-section">
+            <div class="tk-filter-heading">Filtres rapides</div>
+            <div class="tk-switch-list">
+              <label class="tk-toggle-row">
+                <span class="tk-toggle-label">Low-Carb / Keto <span id="sbCountKeto" class="tk-toggle-count tabular">0</span></span>
+                <span class="switch">
+                  <input type="checkbox" id="filterKeto" />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+              <label class="tk-toggle-row">
+                <span class="tk-toggle-label">Favoris <span id="sbCountFavs" class="tk-toggle-count tabular">0</span></span>
+                <span class="switch">
+                  <input type="checkbox" id="filterFavs" />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <hr class="tk-divider" />
+
+          <div class="tk-filter-section">
+            <div class="tk-field">
+              <label for="filterMaxTime">Durée maximale</label>
+              <select id="filterMaxTime" class="tk-select">
+                <option value="all">Toutes les durées</option>
+                <option value="10">≤ 10 min</option>
+                <option value="20">≤ 20 min</option>
+                <option value="30">≤ 30 min</option>
+              </select>
+            </div>
+
+            <div class="tk-field">
+              <label for="filterSort">Trier par</label>
+              <select id="filterSort" class="tk-select">
+                <option value="name">Nom (A → Z)</option>
+                <option value="time">Durée (croissante)</option>
+                <option value="temp">Température (croissante)</option>
+              </select>
+            </div>
+
+            <button type="button" id="sidebarResetBtn" class="tk-btn-ghost tk-full-btn" hidden>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+              <span>Réinitialiser les filtres</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Zone catalogue -->
+        <div class="tk-catalog-col">
+          <!-- Barre d'outils -->
+          <div class="tk-toolbar">
+            <div class="tk-toolbar-left">
+              <button type="button" id="toggleFiltersBtn" class="tk-btn-ghost tk-filters-toggle" aria-expanded="true" aria-controls="filterSidebar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+                <span>Filtres</span>
+                <span id="activeFilterBadge" class="tk-filter-badge tabular" hidden>0</span>
+              </button>
+
+              <div class="tk-search-box">
+                <svg class="tk-search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input id="searchInput" type="search" class="tk-search-input" placeholder="Rechercher un plat, gâteau, mode, astuce…" autocomplete="off" />
+                <button type="button" id="searchClearBtn" class="tk-search-clear" aria-label="Effacer la recherche" hidden>×</button>
+              </div>
+            </div>
+
+            <div class="tk-toolbar-right">
+              <span id="catalogCount" class="tk-catalog-count tabular"><strong>0</strong> / 0 recettes</span>
+              <button type="button" id="newPresetBtn" class="tk-btn-primary tk-btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Nouveau</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pilules de filtres rapides synchronisées -->
+          <div id="quickPills" class="tk-quick-pills" aria-label="Filtres rapides avec compteurs"></div>
+
+          <!-- Bannières contextuelles -->
+          <div id="bakeryBanner" class="tk-context-banner tk-banner-bakery" hidden>
+            <div class="tk-banner-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1.5 1.5 2 3 2 4a2 2 0 1 1-4 0c0-1 .5-2.5 2-4z"/><path d="M4 13a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1H4v-1z"/><path d="M6 14l1.5 7h9L18 14"/></svg>
+              <strong>Astuces Pâtisserie</strong>
+            </div>
+            <p>Utilisez un moule en <strong>silicone, Pyrex ou métal</strong> laissant circuler l’air. Baissez la température de <strong>20 °C</strong> par rapport à un four classique. Si le dessus dore trop vite, posez une feuille d’aluminium bien coincée à mi-cuisson.</p>
+          </div>
+
+          <div id="smartBanner" class="tk-context-banner tk-banner-smart" hidden>
+            <div class="tk-banner-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+              <strong>Usages Malins &amp; Gains de temps</strong>
+            </div>
+            <p>Votre Philips Steam Airfryer 5000 Mega remplace aussi une <strong>étuve à pain, un bain-marie, un déshydrateur et un stérilisateur</strong> grâce au contrôle précis de la température et de la vapeur douce.</p>
+          </div>
+
+          <!-- Grille des cartes -->
+          <div id="catalogGrid" class="tk-catalog-grid"></div>
+
+          <!-- État vide -->
+          <div id="catalogEmpty" class="tk-empty-state" hidden>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6"/></svg>
+            <h2>Aucune recette trouvée</h2>
+            <p>Aucun préréglage ne correspond à vos filtres actuels.</p>
+            <button type="button" id="emptyResetBtn" class="tk-btn-ghost">Réinitialiser les filtres</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE 2 : MODES (GUIDE INTERACTIF) -->
+    <section id="view-modes" class="tk-view" aria-label="Guide des modes de cuisson" hidden>
+      <div class="tk-view-narrow">
+        <div class="panel-box">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title-lg">Que cuisinez-vous ?</h1>
+              <p class="panel-subtitle">Choisissez un besoin pour obtenir le mode idéal et filtrer directement le catalogue.</p>
+            </div>
+          </div>
+
+          <div id="helperGrid" class="af-helper-grid"></div>
+
+          <div id="helperResult" class="af-helper-result" hidden>
+            <div class="af-helper-result-body">
+              <div id="helperResultTitle" class="af-helper-result-title"></div>
+              <p id="helperResultDesc" class="af-helper-result-desc"></p>
+            </div>
+            <button type="button" id="helperJumpBtn" class="tk-btn-primary tk-btn-sm">
+              <span>Voir les recettes associées</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="af-section-head">
+          <h2>Modes de référence</h2>
+          <p>Philips Steam Airfryer 5000 Mega — plages de température et usages recommandés.</p>
+        </div>
+
+        <div id="modesInfoGrid" class="af-modes-grid"></div>
+      </div>
+    </section>
+
+    <!-- VUE 3 : MINUTEUR -->
+    <section id="view-minuteur" class="tk-view" aria-label="Minuteur de cuisson" hidden>
+      <div class="af-timer-shell">
+        <div class="panel-box af-timer-card">
+          <div class="af-timer-left">
+            <div class="af-timer-head">
+              <h1 id="timerLabel" class="af-timer-title">Minuteur libre</h1>
+              <p id="timerSubLabel" class="af-timer-sub">Prêt à démarrer</p>
+            </div>
+
+            <div class="af-ring-wrap">
+              <svg class="af-ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+                <circle cx="110" cy="110" r="96" class="af-ring-track" />
+                <circle id="timerRing" cx="110" cy="110" r="96" class="af-ring-progress" stroke-dasharray="603.19" stroke-dashoffset="0" />
+              </svg>
+              <div class="af-ring-center">
+                <span id="timerDisplay" class="tk-timer-display tabular">10:00</span>
+                <span id="halfAlertBadge" class="af-half-badge" hidden>Mi-cuisson : Secouer !</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="af-timer-right">
+            <div class="af-timer-controls">
+              <button type="button" id="timerToggleBtn" class="tk-btn-primary af-timer-main-btn">Démarrer</button>
+              <button type="button" id="timerPlusBtn" class="tk-btn-ghost">+1 min</button>
+              <button type="button" id="timerResetBtn" class="tk-btn-ghost">Réinitialiser</button>
+            </div>
+
+            <div class="af-quick-mins-box">
+              <div class="tk-filter-heading">Raccourcis rapides</div>
+              <div class="af-quick-mins">
+                <button type="button" class="tk-pill quick-min" data-preset-min="4">4 min</button>
+                <button type="button" class="tk-pill quick-min" data-preset-min="8">8 min</button>
+                <button type="button" class="tk-pill quick-min" data-preset-min="12">12 min</button>
+                <button type="button" class="tk-pill quick-min" data-preset-min="15">15 min</button>
+                <button type="button" class="tk-pill quick-min" data-preset-min="20">20 min</button>
+                <button type="button" class="tk-pill quick-min" data-preset-min="30">30 min</button>
+              </div>
+            </div>
+
+            <div id="timerShakeCard" class="af-timer-shake-card">
+              <span class="af-shake-label">Action mi-cuisson</span>
+              <span id="timerShakeText" class="af-shake-text">Secouer ou retourner à mi-cuisson</span>
+            </div>
+
+            <div class="af-wakelock-row">
+              <label class="tk-toggle-row af-wakelock-toggle">
+                <span>
+                  <strong class="af-wakelock-title">Garder l’écran allumé</strong>
+                  <span id="wakeLockStatus" class="af-wakelock-sub">Actif pendant le décompte</span>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="wakeLockToggle" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE 4 : ENTRETIEN -->
+    <section id="view-entretien" class="tk-view" aria-label="Entretien et résumé personnel" hidden>
+      <div class="tk-view-narrow af-care-layout">
+        <!-- Checklist d'entretien -->
+        <div class="panel-box">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title-lg">Checklist d’entretien</h1>
+              <p id="careProgressText" class="panel-subtitle tabular">0 / 4 effectuées</p>
+            </div>
+            <button type="button" id="resetCareBtn" class="tk-btn-ghost tk-btn-sm">Réinitialiser</button>
+          </div>
+          <div class="af-care-bar-track" aria-hidden="true">
+            <div id="careProgressBar" class="af-care-bar-fill" style="width: 0%"></div>
+          </div>
+          <div id="careChecklist" class="af-care-list"></div>
+        </div>
+
+        <!-- Raccourci Nettoyage vapeur -->
+        <div class="panel-box af-steam-clean-card">
+          <div class="af-steam-clean-info">
+            <span class="tk-badge tk-badge-varoma">Programme Vapeur</span>
+            <h2>Nettoyage vapeur cuve</h2>
+            <p>100 °C • 15 min • Réservoir 1/2 — Décolle les graisses incrustées sans produit chimique. Laissez tiédir puis essuyez avec une éponge douce.</p>
+          </div>
+          <button type="button" id="launchSteamCleanBtn" class="tk-btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+            <span>Lancer dans le Minuteur</span>
+          </button>
+        </div>
+
+        <!-- Résumé Favoris & Préréglages perso -->
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">Favoris &amp; Préréglages perso</h2>
+          </div>
+
+          <div class="af-summary-stats">
+            <div class="af-summary-tile">
+              <span class="af-summary-num tabular" id="summaryFavCount">0</span>
+              <span class="af-summary-label">Favoris enregistrés</span>
+              <button type="button" id="jumpFavoritesBtn" class="tk-btn-ghost tk-btn-sm">Voir mes favoris</button>
+            </div>
+            <div class="af-summary-tile">
+              <span class="af-summary-num tabular" id="summaryCustomCount">0</span>
+              <span class="af-summary-label">Préréglages personnalisés</span>
+              <button type="button" id="careNewPresetBtn" class="tk-btn-primary tk-btn-sm">+ Ajouter un préréglage</button>
+            </div>
+          </div>
+
+          <div id="customSummaryList" class="af-custom-summary-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="tk-footer">
+      © 2026 Arnaud B. — AirFryer — 100 % local &amp; hors-ligne — Licence GNU GPL-3.0
+    </footer>
+  </main>
+
+  <!-- Barre d'onglets inférieure mobile (< 960 px) -->
+  <nav class="mobile-tabbar" aria-label="Navigation mobile">
+    <button type="button" class="tab-btn active" data-view="recettes">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Recettes</span>
+    </button>
+    <button type="button" class="tab-btn" data-view="modes">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>Modes</span>
+    </button>
+    <button type="button" class="tab-btn" data-view="minuteur">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+      <span>Minuteur</span>
+      <span id="mobileTimerBadge" class="tab-badge tabular" hidden>00:00</span>
+    </button>
+    <button type="button" class="tab-btn" data-view="entretien">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Entretien</span>
+    </button>
+  </nav>
+
+  <!-- Modale Détail d'une recette -->
+  <div id="detailModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTopTitle" hidden>
+    <div class="detail-sheet">
+      <div class="detail-topbar">
+        <div class="detail-topbar-left">
+          <button type="button" id="detailCloseBtn" class="tk-btn-ghost tk-btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            <span>Retour</span>
+          </button>
+          <span id="detailTopTitle" class="detail-topbar-title"></span>
+        </div>
+        <div class="detail-topbar-actions">
+          <button type="button" id="detailFavBtn" class="tk-icon-btn" aria-label="Favori" title="Favori"></button>
+          <button type="button" id="detailEditBtn" class="tk-btn-ghost tk-btn-sm" hidden>Modifier</button>
+          <button type="button" id="detailDeleteBtn" class="tk-icon-btn tk-icon-btn-danger" aria-label="Supprimer ce préréglage" title="Supprimer" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+          <button type="button" id="detailQuickTimerBtn" class="tk-btn-primary tk-btn-sm">Minuteur</button>
+        </div>
+      </div>
+      <div id="detailBody" class="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Modale Création / Édition d'un préréglage personnalisé -->
+  <div id="editorModalBackdrop" class="modal-backdrop edit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle" hidden>
+    <div class="detail-sheet editor-sheet">
+      <div class="detail-topbar">
+        <div class="detail-topbar-left">
+          <button type="button" id="editorCloseBtn" class="tk-btn-ghost tk-btn-sm">Annuler</button>
+          <span id="editorModalTitle" class="detail-topbar-title">Nouveau préréglage</span>
+        </div>
+        <button type="submit" form="presetEditorForm" class="tk-btn-primary tk-btn-sm">Enregistrer</button>
+      </div>
+
+      <form id="presetEditorForm" class="detail-body edit-form">
+        <input type="hidden" id="editPresetId" value="" />
+
+        <div class="edit-field">
+          <label for="editName">Nom du plat *</label>
+          <input type="text" id="editName" class="edit-input" required maxlength="100" placeholder="Ex. Quiche sans pâte au saumon" />
+        </div>
+
+        <div class="edit-grid">
+          <div class="edit-field">
+            <label for="editMode">Mode de cuisson</label>
+            <select id="editMode" class="edit-input">
+              <option value="Steam + Airfry">Steam + Airfry</option>
+              <option value="Vapeur">Vapeur</option>
+              <option value="Airfry">Airfry</option>
+            </select>
+          </div>
+
+          <div class="edit-field">
+            <label for="editCategory">Catégorie principale</label>
+            <select id="editCategory" class="edit-input">
+              <option value="Recettes">Recettes</option>
+              <option value="Gâteaux">Gâteaux</option>
+              <option value="Usages Malins">Usages Malins</option>
+              <option value="Réchauffage & Soin">Réchauffage &amp; Soin</option>
+              <option value="Low-Carb / Keto">Low-Carb / Keto</option>
+              <option value="Steam + Airfry">Steam + Airfry</option>
+              <option value="Vapeur">Vapeur</option>
+              <option value="Airfry">Airfry</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="edit-checkbox-row">
+          <input type="checkbox" id="editKeto" />
+          <span>Recette Low-Carb / Keto</span>
+        </label>
+
+        <div class="edit-grid-3">
+          <div class="edit-field">
+            <label for="editTemp">Température (°C)</label>
+            <input type="number" id="editTemp" class="edit-input tabular" min="35" max="200" value="180" required />
+          </div>
+
+          <div class="edit-field">
+            <label for="editTime">Durée (min)</label>
+            <input type="number" id="editTime" class="edit-input tabular" min="1" max="90" value="15" required />
+          </div>
+
+          <div class="edit-field">
+            <label for="editWater">Eau</label>
+            <select id="editWater" class="edit-input">
+              <option value="Sans eau">Sans eau</option>
+              <option value="100 ml">100 ml</option>
+              <option value="150 ml" selected>150 ml</option>
+              <option value="Réservoir 1/2">Réservoir 1/2</option>
+              <option value="Réservoir plein">Réservoir plein</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="edit-field">
+          <label for="editTip">Astuce pro (optionnel)</label>
+          <textarea id="editTip" class="edit-textarea" rows="3" maxlength="400" placeholder="Conseils de cuisson, moule recommandé, assaisonnement…"></textarea>
+        </div>
+
+        <div class="edit-field">
+          <label for="editShake">Action mi-cuisson (optionnel)</label>
+          <input type="text" id="editShake" class="edit-input" maxlength="160" placeholder="Vérifier à mi-cuisson" />
+        </div>
+
+        <div class="edit-form-footer">
+          <button type="button" id="editorCancelBtn" class="tk-btn-ghost">Annuler</button>
+          <button type="submit" class="tk-btn-primary">Enregistrer le préréglage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale de confirmation de suppression -->
+  <div id="confirmModalBackdrop" class="modal-backdrop confirm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="confirm-dialog">
+      <h3 id="confirmTitle">Supprimer ce préréglage ?</h3>
+      <p id="confirmMessage">Cette action supprimera définitivement ce préréglage personnalisé de votre appareil.</p>
+      <div class="confirm-actions">
+        <button type="button" id="confirmCancelBtn" class="tk-btn-ghost">Annuler</button>
+        <button type="button" id="confirmAcceptBtn" class="tk-btn-danger">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de retour -->
+  <div id="appToast" class="tk-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/presets.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
